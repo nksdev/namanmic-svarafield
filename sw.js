@@ -1,0 +1,9 @@
+/* Immutable release shell; installation waits for user confirmation on updates. */
+const CACHE_PREFIX='svarafield-pages:'+self.registration.scope+':';
+const CACHE=CACHE_PREFIX+'v6.0.0';
+const ASSETS=["./", "./index.html", "./styles.css?v=6.0", "./easy.css?v=6.0", "./production.css?v=6.0", "./core/schema.js?v=6.0", "./core/storage.js?v=6.0", "./core/dsp.js?v=6.0", "./core/nature.js?v=6.0", "./core/nature-client.js?v=6.0", "./core/io.js?v=6.0", "./app.js?v=6.0", "./immersive.js?v=6.0", "./easy.js?v=6.0", "./safe-area.js?v=6.0", "./core/production.js?v=6.0", "./core/release.js?v=6.0", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./core/nature-worker.js?v=6.0", "./core/dsp.js", "./core/nature.js"];
+const urls=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
+self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_RELEASE')e.waitUntil(self.skipWaiting())});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const keys=(await caches.keys()).filter(k=>k.startsWith(CACHE_PREFIX)&&k!==CACHE);for(const k of keys.slice(0,Math.max(0,keys.length-1)))await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;if(e.request.mode==='navigate'&&u.pathname.startsWith(new URL(self.registration.scope).pathname)){e.respondWith(caches.open(CACHE).then(c=>c.match('./index.html')).then(r=>r||fetch(e.request)));return}if(urls.has(u.href)){e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request)));return}if(/\?v=/.test(u.search)){e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}});

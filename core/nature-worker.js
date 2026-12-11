@@ -1,0 +1,3 @@
+/* All synthesis remains local. Transfer PCM buffers rather than clone them. */
+importScripts('dsp.js','nature.js');
+self.onmessage=({data})=>{try{const {id,type,sampleRate}=data;const fake={sampleRate,createBuffer(ch,length,rate){const a=Array.from({length:ch},()=>new Float32Array(length));return {length,numberOfChannels:ch,sampleRate:rate,getChannelData:i=>a[i]}}};const b=natureBuffer(fake,type);const channels=Array.from({length:b.numberOfChannels},(_,i)=>b.getChannelData(i));natureCache.clear();self.postMessage({id,channels},channels.map(a=>a.buffer))}catch(e){self.postMessage({id:data.id,error:String(e.message)})}};
