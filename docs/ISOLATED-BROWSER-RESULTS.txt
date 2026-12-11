@@ -1,0 +1,16 @@
+PASS preset and synthesis catalog
+PASS unique live DOM IDs
+PASS gain changes actual audio; pause/resume and stop
+PASS scanner persists rating in unified data
+PASS mix, scene and routine saved into same snapshot
+PASS full export contains both legacy and workstation data
+PASS malformed nested backup rejected without data replacement
+PASS validated complete restore
+PASS non-silent 44.1kHz stereo WAV export
+PASS multi-source forest scene playback
+PASS 30-minute instrument has bounded audio node count
+PASS safe-area layout and dialog access 402x874
+PASS safe-area layout and dialog access 874x402
+PASS safe-area layout and dialog access 320x568
+PASS safe-area layout and dialog access 430x932
+PASS safe-area layout and dialog access 1280x800
