@@ -1,3 +1,8 @@
+## 6.0.1 — Lock-screen audio compatibility
+
+- Added explicit locally rendered HTML media playback with 1, 2, 5 and 10 minute finite tracks, direct stereo protection and WAV download fallback.
+- iOS lock-screen operation requires physical-device verification. Live frequency scans and automated routines remain foreground-only; volume and spatial settings are baked into the rendered track.
+
 # Changelog
 
 ## 6.0.0 — Production Release Candidate

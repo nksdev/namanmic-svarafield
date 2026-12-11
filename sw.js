@@ -1,7 +1,7 @@
 /* Immutable release shell; installation waits for user confirmation on updates. */
 const CACHE_PREFIX='svarafield-pages:'+self.registration.scope+':';
-const CACHE=CACHE_PREFIX+'v6.0.0';
-const ASSETS=["./", "./index.html", "./styles.css?v=6.0", "./easy.css?v=6.0", "./production.css?v=6.0", "./core/schema.js?v=6.0", "./core/storage.js?v=6.0", "./core/dsp.js?v=6.0", "./core/nature.js?v=6.0", "./core/nature-client.js?v=6.0", "./core/io.js?v=6.0", "./app.js?v=6.0", "./immersive.js?v=6.0", "./easy.js?v=6.0", "./safe-area.js?v=6.0", "./core/production.js?v=6.0", "./core/release.js?v=6.0", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./core/nature-worker.js?v=6.0", "./core/dsp.js", "./core/nature.js"];
+const CACHE=CACHE_PREFIX+'v6.0.1';
+const ASSETS=["./", "./index.html", "./styles.css?v=6.0", "./easy.css?v=6.0", "./production.css?v=6.0", "./core/schema.js?v=6.0", "./core/storage.js?v=6.0", "./core/dsp.js?v=6.0", "./core/nature.js?v=6.0", "./core/nature-client.js?v=6.0", "./core/io.js?v=6.0", "./app.js?v=6.0", "./immersive.js?v=6.0", "./easy.js?v=6.0.1", "./safe-area.js?v=6.0", "./core/production.js?v=6.0", "./core/release.js?v=6.0", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./core/nature-worker.js?v=6.0", "./core/dsp.js", "./core/nature.js", "./core/background.js?v=6.0.1"];
 const urls=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_RELEASE')e.waitUntil(self.skipWaiting())});
